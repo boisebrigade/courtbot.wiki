@@ -1,11 +1,18 @@
-Courtbot is a simple SMS service meant to assist individuals by providing reminders for hearing dates. ExCourtbot, specifically expands upon the [original](https://github.com/codeforamerica/courtbot) intent and additionally focuses on creating an easy to use, well-tested, and extremely configurable form of Courtbot.
+ExCourtbot is a relatively simple REST endpoint with cookies and a state machine. Using Elixir's pattern matching the state machine responses are based upon the message sent to the services, the case/hearing data imported, and the configuration set.
 
-## Feature set
-* **Reminders** - Upon prompt ExCourtbot will attempt to respond to a user with as much information about the next upcoming hearing for a specific case number as possible.
-* **Queuing** - If the user prompts with a case number that is not found, it can be set to queue the users details and respond to them at a later date in which we might then have details. 
-* **Case Types** - ExCourtbot can be configured with multiple case types; such that hearing reminders and fine payment reminders can both be serviced in the same tool.
-* **County Duplication** - Case id's in certain jurisdictions can overlap and an users prompt to ExCourtbot can be ambitious. ExCourtbot can be configured to ask the user additional details to narrow the case desired.
-* **Multiple Subscription** - A user can subscribe to any number of cases and unsubscribe specifically from a single case. ExCourtbot can be configured have an upper limit of subscriptions per phone number.
-* **Encryption** - Queued and subscribers phone numbers are stored securely.
-* **Multilingual** - ExCourtbot is written to have completely translatable responses.
-* **Progressive Enhancement** - ExCourtbot can adaptively change the response to the user based upon the case data, hearing data, and configuration of ExCourtbot available e.g. it can provide location and hearing details if available. 
+## Controllers
+- `TwilioController`
+  - `/sms/:locale`
+  - `/sms`
+    - 200, `Content-Type: application/xml`
+    - Body, [Twiml](https://www.twilio.com/docs/voice/twiml)
+
+## Models
+- Queued: Phone number and a case number. This model is used when a case is not found when a user tries to subscribe (a record is only created if `queued_ttl_days` is set in config.) All the Queued records are checked after the import has been ran. If the case has been found, then the Queued record is deleted and a Subscriber is 
+- Case: Case number that has many hearings and has many subscribers.
+  - Case can additionally have a county field which can be used to handle to resolve case number duplications.
+  - Case can also have a type (such as "Criminal" or "Violation") that can allow alternative responses to be served to the user. 
+- Hearing: A time and date.
+  - Hearings can additionally have a location (Courthouse, Room 123) and a detail (such as "Preliminary Hearing")
+- Subscriber: Belongs to Case and has a phone number.
+- Notification: Belongs to Subscriber.
