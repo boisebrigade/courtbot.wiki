@@ -1,5 +1,3 @@
-# External Dependencies
-
 ExCourtbot depends on a a few external dependencies. ExCourtbot uses Twilio for sending and receiving SMS and Rollbar for error monitoring.
 
 ## Twilio
