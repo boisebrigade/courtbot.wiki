@@ -17,9 +17,18 @@ While setting up a Webhook you will be either required to use a pre-existing num
 
 ### REST API Key
 
-View your [Project Settings](https://www.twilio.com/console/project/settings) for your REST API keys. ExCourtbot needs configured with the two environment variables:
+View your [Project Settings](https://www.twilio.com/console/project/settings) for your REST API keys. ExCourtbot needs configured with the two environment variables or by setting config:
+
+#### Environment Variables
 - `TWILIO_ACCOUNT_SID`
 - `TWILIO_AUTH_TOKEN`
+
+#### Config
+```elixir
+config :ex_twilio,
+  account_sid: "<sid>",
+  auth_token: "<token>"
+```
 
 **NOTE**: When your first setting up ExCourtbot it is recommended to use the TEST credentials provided by Twilio (found in your project settings.)
 
