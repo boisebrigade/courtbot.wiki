@@ -2,7 +2,6 @@ Courtbot is a simple SMS service meant to assist individuals by providing remind
 
 ## Feature set
 * **Reminders** - Upon prompt ExCourtbot will attempt to respond to a user with as much information about the next upcoming hearing for a specific case number as possible.
-* **Queuing** - If the user prompts with a case number that is not found, it can be set to queue the users details and respond to them at a later date in which we might then have details. 
 * **Case Types** - ExCourtbot can be configured with multiple case types; such that hearing reminders and fine payment reminders can both be serviced in the same tool.
 * **County Duplication** - Case id's in certain jurisdictions can overlap and an users prompt to ExCourtbot can be ambitious. ExCourtbot can be configured to ask the user additional details to narrow the case desired.
 * **Multiple Subscription** - A user can subscribe to any number of cases and unsubscribe specifically from a single case. ExCourtbot can be configured have an upper limit of subscriptions per phone number.
