@@ -84,11 +84,6 @@ config :excourtbot, ExCourtbot,
     "en" => "12083144089"
   },
   court_url: "https://mycourts.idaho.gov/",
-  queued_ttl_days: 14,
-  subscribe_limit: 10,
-  types: %{
-    :criminal => ~r/^[A-Z]{2}\d{0,2}?-\d{2,4}-\d{2,}/
-  },
   importer: %{
     file: "/tmp/boise.csv",
     type:
