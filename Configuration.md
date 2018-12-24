@@ -1,4 +1,4 @@
-Multiple components of ExCourtbot are configurable. Ideally all modifications a brigade would like to make can be done via configuration. If you do not find a solution to your problem via the configuration guide, please create a issue!
+Multiple components of Courtbot are configurable. Ideally all modifications a brigade would like to make can be done via configuration. If you do not find a solution to your problem via the configuration guide, please create a issue!
 
 ## Importer Configuration
 Import mapping is a required set of configuration
@@ -7,7 +7,7 @@ Import mapping is a required set of configuration
 
 ```elixir
 importer: %{
-  file: "../test/excourtbot_web/data/boise.csv",
+  file: "../test/data/boise.csv",
   type:
     {:csv,
      [
@@ -36,7 +36,7 @@ importer: %{
     - `date` and `time`: Syntax for defining formats can be found [here](https://hexdocs.pm/timex/Timex.Format.DateTime.Formatters.Strftime.html).
 
 ### Types
-Case types are a tailor ExCourtbot responses based upon the case type.  Case types can also help when there are duplicates of case id's by allowing you to differentiate between them.
+Case types are a tailor Courtbot responses based upon the case type.  Case types can also help when there are duplicates of case id's by allowing you to differentiate between them.
 ```elixir
 types: %{
   :criminal => ~r//,
@@ -46,7 +46,7 @@ types: %{
 `:criminal` can be any atom as long as each is unique. Each case type is determined on import by matching it's regex with the `:case_number`.  The `~r` is required and an example full regex string would be `~r/^[A-Z]{2}\d{0,2}?-\d{2,4}-\d{2,}/`
 
 ## Locales
-Locales are a require configuration. Locales configuration tells ExCourtbot what locale it should respond to a specific message with. It also how ExCourtbot knows which number to use when sending reminder notifications. 
+Locales are a require configuration. Locales configuration tells Courtbot what locale it should respond to a specific message with. It also how Courtbot knows which number to use when sending reminder notifications. 
 ```elixir
 locales: %{
   "en" => "12083144089"
@@ -63,7 +63,7 @@ court_url: "https://mycourts.idaho.gov/"
 
 
 ### Scheduled Times
-ExCourtbot Supports scheduling import and notification times within Elixir without depending on a systems cron. The benefits to using Elixir to do this is simply a single place to look if the import or notification process fails. It is recommended to use the functionality.
+Courtbot Supports scheduling import and notification times within Elixir without depending on a systems cron. The benefits to using Elixir to do this is simply a single place to look if the import or notification process fails. It is recommended to use the functionality.
 
 **NOTE**: This functionality does not work on Heroku due to it's sleep and wake functionality.  
 ```elixir
@@ -78,8 +78,8 @@ The complete importer configuration for Boise's i.e. the file contents for `conf
 ```elixir
 use Mix.Config
 
-# ExCourtbot config.
-config :excourtbot, ExCourtbot,
+# Courtbot config.
+config :courtbot, Courtbot,
   locales: %{
     "en" => "12083144089"
   },

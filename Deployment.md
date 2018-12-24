@@ -1,4 +1,4 @@
-ExCourtbot is designed to be deployed as a docker container or on Heroku. Please create an issue if you have additional requirements which may not be met with either solution. The recommended method of deployment is via Heroku.
+Courtbot is designed to be deployed as a docker container or on Heroku. Please create an issue if you have additional requirements which may not be met with either solution. The recommended method of deployment is via Heroku.
 
 ## Heroku
 This is an abbreviated and customized form of this [tutorial](https://hexdocs.pm/phoenix/heroku.html).
@@ -19,7 +19,7 @@ This is an abbreviated and customized form of this [tutorial](https://hexdocs.pm
     - `DATABASE_URL` should already be provided, and does not need manually set, if you are using the Postgres addon.
 - Trigger a build: `git push heroku master`
 - Run migrations: `heroku run "MIX_ENV=prod mix ecto.migrate"`
-- ExCourtbot should now be running on Heroku.
+- Courtbot should now be running on Heroku.
 
 For convenience fill in the placeholders:
 ```sh
@@ -31,12 +31,12 @@ heroku config:set TWILIO_AUTH_TOKEN="<value>"
 #### Rollbar
 - Add the rollbar addon: `heroku addons:create rollbar:free`
 
-Upon enabling this addon it will set the `ROLLBAR_ACCESS_TOKEN` environment variable. ExCourtbot is already configured to consume this.
+Upon enabling this addon it will set the `ROLLBAR_ACCESS_TOKEN` environment variable. Courtbot is already configured to consume this.
 
 #### Scheduler
 - Add scheduler as an addon: `heroku addons:create scheduler:standard`
 
-Upon enabling this addon you'll need to configure it so that ExCourtbot can at an interval pull in new data and notify subscribers of upcoming hearings.
+Upon enabling this addon you'll need to configure it so that Courtbot can at an interval pull in new data and notify subscribers of upcoming hearings.
 - Open scheduler settings: `heroku addons:open scheduler`
 - Click "Add new job"
   - $`mix courtbot.notify`; _Dyno Size_: Free, _Frequency_: Daily, _Next Due_: 19:00 UTC
@@ -52,7 +52,7 @@ Upon enabling this addon you'll need to configure it so that ExCourtbot can at a
 - Push to Heroku: `git push heroku master`
 
 ## Docker
-**NOTE**: This deployment method does not result in a "just working" ExCourtbot. Additional setup such as crontab entires (if not using `import_time` and `notify_time` settings) and postgres are left out. In addition this does not include any crucial details such as debugging Elixir in production. Users beware. Github Issues are still welcomed!
+**NOTE**: This deployment method does not result in a "just working" Courtbot. Additional setup such as crontab entires (if not using `import_time` and `notify_time` settings) and postgres are left out. In addition this does not include any crucial details such as debugging Elixir in production. Users beware. Github Issues are still welcomed!
 - Copy `.env.example` to `.env.production`: `cp .env.example .env.production`
   - Tweak default environment variables as needed.
   - `HOST` and `COOKIE` are two more environment variables required

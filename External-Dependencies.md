@@ -1,23 +1,23 @@
-ExCourtbot depends on a a few external dependencies. ExCourtbot uses Twilio for sending and receiving SMS and Rollbar for error monitoring.
+Courtbot depends on a a few external dependencies. Courtbot uses Twilio for sending and receiving SMS and Rollbar for error monitoring.
 
 ## Twilio
 
-Twilio is required for ExCourtbot to send and receive SMS and has two setups that must be completed for it to be setup. The first being a Webhook; which is how ExCourtbot is notified of incoming messages. The second and last step is the generation of REST API credentials; ExCourtbot uses these credentials for it's reminder functionality.
+Twilio is required for Courtbot to send and receive SMS and has two setups that must be completed for it to be setup. The first being a Webhook; which is how Courtbot is notified of incoming messages. The second and last step is the generation of REST API credentials; Courtbot uses these credentials for it's reminder functionality.
 
 ### Webhook
 While setting up a Webhook you will be either required to use a pre-existing number purchased via Twilio or to buy a new one; This guide assumes the latter.
 
 - Buy a phone number that is SMS capable: https://www.twilio.com/console/phone-numbers/search
 - Manage your numbers: https://www.twilio.com/console/phone-numbers/incoming
-- Select the number you want ExCourtbot to respond to
+- Select the number you want Courtbot to respond to
   - On the "Configure" tab under the "Messaging" section add your `http://HOST/sms/:locale` to the section "A MESSAGE COMES IN"
-    - `HOST` can refer to your Heroku endpoint, the domain ExCourtbot is hosted on, or the `ngrok` forwarding address.
+    - `HOST` can refer to your Heroku endpoint, the domain Courtbot is hosted on, or the `ngrok` forwarding address.
     - `:locale` can be omitted, by default it will will assume `en`
 
 
 ### REST API Key
 
-View your [Project Settings](https://www.twilio.com/console/project/settings) for your REST API keys. ExCourtbot needs configured with the two environment variables or by setting config:
+View your [Project Settings](https://www.twilio.com/console/project/settings) for your REST API keys. Courtbot needs configured with the two environment variables or by setting config:
 
 #### Environment Variables
 - `TWILIO_ACCOUNT_SID`
@@ -30,7 +30,7 @@ config :ex_twilio,
   auth_token: "<token>"
 ```
 
-**NOTE**: When your first setting up ExCourtbot it is recommended to use the TEST credentials provided by Twilio (found in your project settings.)
+**NOTE**: When your first setting up Courtbot it is recommended to use the TEST credentials provided by Twilio (found in your project settings.)
 
 ## Rollbar 
 Optionally, for a production environment you can configure Rollbar for error monitoring and logging. 
